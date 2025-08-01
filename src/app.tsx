@@ -1,3 +1,3 @@
 export function App() {
-	return 'Application'
+	return "Application"
 }
