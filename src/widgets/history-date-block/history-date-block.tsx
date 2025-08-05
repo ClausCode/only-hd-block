@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useCallback, useState } from "react"
 
 import { EventsSlider, Switch, YearsDisplay } from "../../components"
 import type { TimePeriod } from "../../types/time-period.type"
@@ -10,23 +10,40 @@ interface HistoryDateBlockProps {
 	periods: TimePeriod[]
 }
 
+/**
+ * Основной компонент блока исторических дат
+ * Отображает интерактивный круг с периодами, слайдер событий и переключатели
+ */
 export function HistoryDateBlock({ periods }: HistoryDateBlockProps) {
 	const [activePeriod, setActivePeriod] = useState<TimePeriod>(periods[0])
 	const [activeIndex, setActiveIndex] = useState(0)
 
-	const handlePeriodChange = (period: TimePeriod) => {
-		setActivePeriod(period)
-		setActiveIndex(periods.indexOf(period))
-	}
+	/**
+	 * Обработчик изменения активного периода
+	 * @param period - выбранный период времени
+	 */
+	const handlePeriodChange = useCallback(
+		(period: TimePeriod) => {
+			setActivePeriod(period)
+			setActiveIndex(periods.indexOf(period))
+		},
+		[periods]
+	)
 
-	const handleSegmentChange = (segment: number) => {
-		// Логика для переключения периодов на основе сегмента
-		const periodIndex = segment - 1
-		if (periods[periodIndex]) {
-			setActivePeriod(periods[periodIndex])
-			setActiveIndex(periodIndex)
-		}
-	}
+	/**
+	 * Обработчик изменения сегмента в переключателе
+	 * @param segment - номер сегмента (начиная с 1)
+	 */
+	const handleSegmentChange = useCallback(
+		(segment: number) => {
+			const periodIndex = segment - 1
+			if (periods[periodIndex]) {
+				setActivePeriod(periods[periodIndex])
+				setActiveIndex(periodIndex)
+			}
+		},
+		[periods]
+	)
 
 	return (
 		<div className="history-date-block">
@@ -40,10 +57,10 @@ export function HistoryDateBlock({ periods }: HistoryDateBlockProps) {
 				/>
 				<YearsDisplay activePeriod={activePeriod} />
 
-				<div className="history-date-block__cross-line history-date-block__cross-line--horizontal"></div>
+				<div className="history-date-block__cross-line history-date-block__cross-line--horizontal" />
 			</div>
 
-			<div className="history-date-block__cross-line history-date-block__cross-line--vertical"></div>
+			<div className="history-date-block__cross-line history-date-block__cross-line--vertical" />
 
 			<Switch
 				totalSegments={periods.length}
@@ -52,7 +69,7 @@ export function HistoryDateBlock({ periods }: HistoryDateBlockProps) {
 			/>
 
 			<div className="history-date-block__slider">
-				<div className="history-date-block__mobile-line"></div>
+				<div className="history-date-block__mobile-line" />
 				<EventsSlider activePeriod={activePeriod} />
 			</div>
 		</div>

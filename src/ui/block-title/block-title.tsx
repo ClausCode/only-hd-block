@@ -4,6 +4,10 @@ interface BlockTitleProps {
 	title: string
 }
 
+/**
+ * Компонент заголовка блока
+ * Отображает заголовок с декоративной линией
+ */
 export function BlockTitle({ title }: BlockTitleProps) {
 	return (
 		<div className="block-title">

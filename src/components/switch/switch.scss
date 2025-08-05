@@ -32,6 +32,7 @@
 
 		&--active {
 			opacity: 1;
+
 			&:hover {
 				background-color: #ffffff;
 				cursor: pointer;
@@ -45,7 +46,6 @@
 		}
 	}
 
-	// Мобильная версия
 	@media (max-width: 768px) {
 		position: static;
 		order: 4;
@@ -68,10 +68,8 @@
 			background-color: white;
 			box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 
-			&--active {
-				&:hover {
-					background-color: #f8f9fa;
-				}
+			&--active:hover {
+				background-color: #f8f9fa;
 			}
 		}
 	}

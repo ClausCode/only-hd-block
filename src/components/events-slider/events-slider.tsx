@@ -1,4 +1,5 @@
 import { ChevronLeft, ChevronRight } from "lucide-react"
+import { useMemo } from "react"
 import { Navigation, Pagination } from "swiper/modules"
 import { Swiper, SwiperSlide } from "swiper/react"
 
@@ -10,33 +11,51 @@ interface EventsSliderProps {
 	activePeriod: TimePeriod
 }
 
+/**
+ * Конфигурация брейкпоинтов для Swiper
+ * Определяет количество слайдов и отступы для разных размеров экрана
+ */
+const SWIPER_BREAKPOINTS = {
+	320: {
+		slidesPerView: 1,
+		spaceBetween: 20
+	},
+	768: {
+		slidesPerView: 3,
+		spaceBetween: 80
+	}
+} as const
+
+/**
+ * Компонент слайдера событий
+ * Отображает события активного периода в виде карусели
+ */
 export function EventsSlider({ activePeriod }: EventsSliderProps) {
+	/**
+	 * Конфигурация Swiper с мемоизацией
+	 * Включает модули навигации и пагинации, а также брейкпоинты
+	 */
+	const swiperConfig = useMemo(
+		() => ({
+			modules: [Navigation, Pagination],
+			spaceBetween: 80,
+			slidesPerView: 3,
+			navigation: {
+				nextEl: ".swiper-button-next",
+				prevEl: ".swiper-button-prev"
+			},
+			pagination: {
+				clickable: true,
+				el: ".swiper-pagination"
+			},
+			breakpoints: SWIPER_BREAKPOINTS
+		}),
+		[]
+	)
+
 	return (
 		<div className="events-slider">
-			<Swiper
-				modules={[Navigation, Pagination]}
-				spaceBetween={80}
-				slidesPerView={3}
-				navigation={{
-					nextEl: ".swiper-button-next",
-					prevEl: ".swiper-button-prev"
-				}}
-				pagination={{
-					clickable: true,
-					el: ".swiper-pagination"
-				}}
-				className="events-slider__swiper"
-				breakpoints={{
-					320: {
-						slidesPerView: 1,
-						spaceBetween: 20
-					},
-					768: {
-						slidesPerView: 3,
-						spaceBetween: 80
-					}
-				}}
-			>
+			<Swiper {...swiperConfig} className="events-slider__swiper">
 				{activePeriod.events.map((event) => (
 					<SwiperSlide key={event.id}>
 						<div className="events-slider__event">
@@ -54,7 +73,7 @@ export function EventsSlider({ activePeriod }: EventsSliderProps) {
 				<div className="swiper-button-next">
 					<ChevronRight size={24} />
 				</div>
-				<div className="swiper-pagination"></div>
+				<div className="swiper-pagination" />
 			</Swiper>
 		</div>
 	)

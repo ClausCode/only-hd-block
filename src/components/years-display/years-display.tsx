@@ -1,3 +1,5 @@
+import { memo } from "react"
+
 import { useNumberAnimation } from "../../hooks/use-number-animation"
 import type { TimePeriod } from "../../types/time-period.type"
 
@@ -7,7 +9,13 @@ interface YearsDisplayProps {
 	activePeriod: TimePeriod
 }
 
-export function YearsDisplay({ activePeriod }: YearsDisplayProps) {
+/**
+ * Компонент отображения годов периода
+ * Показывает начальный и конечный год с анимацией счетчика
+ */
+export const YearsDisplay = memo(function YearsDisplay({
+	activePeriod
+}: YearsDisplayProps) {
 	const animatedFrom = useNumberAnimation({ value: activePeriod.from })
 	const animatedTo = useNumberAnimation({ value: activePeriod.to })
 
@@ -17,4 +25,4 @@ export function YearsDisplay({ activePeriod }: YearsDisplayProps) {
 			<span className="years-display__to">{animatedTo}</span>
 		</div>
 	)
-}
+})

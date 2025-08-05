@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight } from "lucide-react"
-import { useState } from "react"
+import { useCallback, useState } from "react"
 
 import "./switch.scss"
 
@@ -9,6 +9,10 @@ interface SwitchProps {
 	onSegmentChange?: (segment: number) => void
 }
 
+/**
+ * Компонент переключателя периодов
+ * Отображает кнопки навигации и счетчик текущего сегмента
+ */
 export function Switch({
 	totalSegments = 6,
 	initialSegment = 1,
@@ -16,21 +20,32 @@ export function Switch({
 }: SwitchProps) {
 	const [currentSegment, setCurrentSegment] = useState(initialSegment)
 
-	const handlePrevious = () => {
+	/**
+	 * Обработчик нажатия на кнопку "Предыдущий"
+	 * Уменьшает номер текущего сегмента на 1
+	 */
+	const handlePrevious = useCallback(() => {
 		if (currentSegment > 1) {
 			const newSegment = currentSegment - 1
 			setCurrentSegment(newSegment)
 			onSegmentChange?.(newSegment)
 		}
-	}
+	}, [currentSegment, onSegmentChange])
 
-	const handleNext = () => {
+	/**
+	 * Обработчик нажатия на кнопку "Следующий"
+	 * Увеличивает номер текущего сегмента на 1
+	 */
+	const handleNext = useCallback(() => {
 		if (currentSegment < totalSegments) {
 			const newSegment = currentSegment + 1
 			setCurrentSegment(newSegment)
 			onSegmentChange?.(newSegment)
 		}
-	}
+	}, [currentSegment, totalSegments, onSegmentChange])
+
+	const isPreviousDisabled = currentSegment <= 1
+	const isNextDisabled = currentSegment >= totalSegments
 
 	return (
 		<div className="switch">
@@ -41,22 +56,22 @@ export function Switch({
 			<div className="switch__controls">
 				<button
 					onClick={handlePrevious}
-					disabled={currentSegment <= 1}
+					disabled={isPreviousDisabled}
 					className={`switch__button ${
-						currentSegment > 1
-							? "switch__button--active"
-							: "switch__button--disabled"
+						isPreviousDisabled
+							? "switch__button--disabled"
+							: "switch__button--active"
 					}`}
 				>
 					<ChevronLeft size={18} />
 				</button>
 				<button
 					onClick={handleNext}
-					disabled={currentSegment >= totalSegments}
+					disabled={isNextDisabled}
 					className={`switch__button ${
-						currentSegment < totalSegments
-							? "switch__button--active"
-							: "switch__button--disabled"
+						isNextDisabled
+							? "switch__button--disabled"
+							: "switch__button--active"
 					}`}
 				>
 					<ChevronRight size={18} />

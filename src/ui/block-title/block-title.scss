@@ -5,32 +5,31 @@
 	align-items: center;
 	gap: 78px;
 
-	.block-title__title {
+	&__title {
 		width: 353px;
 		font-size: 56px;
 		font-weight: bold;
 		line-height: 1.2;
 	}
 
-	.block-title__line {
+	&__line {
 		width: 5px;
 		height: 120px;
 		background: linear-gradient(180deg, #3877ee 0%, #ef5da8 100%);
 	}
 
-	// Мобильная версия
 	@media (max-width: 768px) {
 		position: static;
 		display: block;
 
-		.block-title__title {
+		&__title {
 			font-size: 20px;
 			font-weight: bold;
 			width: 128px;
 			color: #42567a;
 		}
 
-		.block-title__line {
+		&__line {
 			display: none;
 		}
 	}

@@ -12,15 +12,14 @@ svg.circle {
 	&:hover {
 		cursor: pointer;
 	}
+
+	&.active {
+		fill: #fff;
+		stroke: #42567a;
+		stroke-width: 1;
+	}
 }
 
-.point.active {
-	fill: #fff;
-	stroke: #42567a;
-	stroke-width: 1;
-}
-
-// Мобильная версия
 @media (max-width: 768px) {
 	svg.circle {
 		display: none;
