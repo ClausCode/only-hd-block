@@ -26,15 +26,25 @@ const POINT_FILL = {
 interface CircleProps {
 	periods: TimePeriod[]
 	onPeriodChange: (period: TimePeriod) => void
+	activeIndex?: number
 }
 
-export function Circle({ periods, onPeriodChange }: CircleProps) {
-	const [activeIndex, setActiveIndex] = useState(0)
+export function Circle({
+	periods,
+	onPeriodChange,
+	activeIndex: externalActiveIndex
+}: CircleProps) {
+	const [internalActiveIndex, setInternalActiveIndex] = useState(0)
 	const [rotation, setRotation] = useState(0)
-	const [isAnimating, setIsAnimating] = useState(false)
 	const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
 	const circleRef = useRef<SVGSVGElement>(null)
 	const titleRefs = useRef<(SVGTextElement | null)[]>([])
+
+	// Используем внешний activeIndex если передан, иначе внутренний
+	const activeIndex =
+		externalActiveIndex !== undefined
+			? externalActiveIndex
+			: internalActiveIndex
 
 	// ACTIVE_ANGLE зависит от количества отрезков
 	const ACTIVE_ANGLE = -Math.PI / periods.length - 0.5
@@ -46,21 +56,6 @@ export function Circle({ periods, onPeriodChange }: CircleProps) {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [activeIndex, periods.length])
 
-	// Анимация появления/скрытия названий
-	useEffect(() => {
-		titleRefs.current.forEach((ref, index) => {
-			if (ref) {
-				const isActive = index === activeIndex
-				gsap.to(ref, {
-					opacity: isActive ? 1 : 0,
-					duration: 0.3,
-					ease: "power2.out",
-					delay: isActive ? 0.5 : 0 // Задержка для активного элемента
-				})
-			}
-		})
-	}, [activeIndex, isAnimating])
-
 	const calculateRotation = (index: number, total: number) => {
 		const angleStep = (2 * Math.PI) / total
 		const currentAngle = index * angleStep
@@ -68,7 +63,7 @@ export function Circle({ periods, onPeriodChange }: CircleProps) {
 	}
 
 	const handlePointClick = (index: number) => {
-		setActiveIndex(index)
+		setInternalActiveIndex(index)
 		onPeriodChange(periods[index])
 	}
 
@@ -92,8 +87,6 @@ export function Circle({ periods, onPeriodChange }: CircleProps) {
 		while (angleDiff > Math.PI) angleDiff -= 2 * Math.PI
 		while (angleDiff < -Math.PI) angleDiff += 2 * Math.PI
 
-		setIsAnimating(true)
-
 		gsap.to(
 			{},
 			{
@@ -104,7 +97,7 @@ export function Circle({ periods, onPeriodChange }: CircleProps) {
 					const currentRotation = rotation + angleDiff * progress
 					setRotation(currentRotation)
 				},
-				onComplete: () => setIsAnimating(false)
+				onComplete: () => {}
 			}
 		)
 	}
@@ -199,7 +192,7 @@ export function Circle({ periods, onPeriodChange }: CircleProps) {
 							fontSize="20"
 							fontWeight="bold"
 							fill="#42567A"
-							opacity={isActive && !isAnimating ? 1 : 0}
+							opacity={isActive ? 1 : 0}
 							pointerEvents="none"
 						>
 							{period.title}
