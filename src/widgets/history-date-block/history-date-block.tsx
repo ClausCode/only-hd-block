@@ -52,6 +52,7 @@ export function HistoryDateBlock({ periods }: HistoryDateBlockProps) {
 			/>
 
 			<div className="history-date-block__slider">
+				<div className="history-date-block__mobile-line"></div>
 				<EventsSlider activePeriod={activePeriod} />
 			</div>
 		</div>

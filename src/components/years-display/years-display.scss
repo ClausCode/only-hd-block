@@ -27,4 +27,22 @@
 	&__to {
 		color: #ef5da8;
 	}
+
+	// Мобильная версия
+	@media (max-width: 768px) {
+		position: static;
+		transform: none;
+		z-index: 1;
+		pointer-events: auto;
+		justify-content: center;
+		gap: 40px;
+		margin: 20px 0;
+
+		&__from,
+		&__to {
+			width: auto;
+			font-size: 56px;
+			font-weight: bold;
+		}
+	}
 }

@@ -1,6 +1,6 @@
 export type TimeEvent = {
 	id: string
-	title: string
+	title?: string
 	description: string
 	year: number
 }

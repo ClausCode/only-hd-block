@@ -117,7 +117,13 @@ export function Circle({
 	}
 
 	return (
-		<svg ref={circleRef} width="784" height="576" viewBox="0 0 784 576">
+		<svg
+			ref={circleRef}
+			className="circle"
+			width="784"
+			height="576"
+			viewBox="0 0 784 576"
+		>
 			<g
 				transform={`rotate(${(rotation * 180) / Math.PI} ${CENTER_X} ${CENTER_Y})`}
 			>

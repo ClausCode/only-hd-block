@@ -45,6 +45,30 @@
 		opacity: 0.8;
 		color: #42567a;
 	}
+
+	// Мобильная версия
+	@media (max-width: 768px) {
+		&__swiper {
+			height: auto;
+			padding: 0 20px;
+		}
+
+		&__event {
+			border-radius: 8px;
+			padding: 32px;
+			margin: 8px 0;
+		}
+
+		&__event-year {
+			font-size: 20px;
+			margin-bottom: 8px;
+		}
+
+		&__event-description {
+			font-size: 16px;
+			line-height: 24px;
+		}
+	}
 }
 
 // Swiper кастомизация
@@ -87,4 +111,60 @@
 
 .swiper-button-next {
 	right: 10px;
+}
+
+// Пагинация
+.swiper-pagination {
+	position: relative;
+	margin-top: 20px;
+	display: flex;
+	justify-content: center;
+	gap: 8px;
+
+	.swiper-pagination-bullet {
+		width: 8px;
+		height: 8px;
+		background: #d1d5db;
+		opacity: 1;
+		border-radius: 50%;
+		transition: all 0.3s ease;
+
+		&.swiper-pagination-bullet-active {
+			background: #3877ee;
+			transform: scale(1.2);
+		}
+	}
+}
+
+// Мобильная версия для кнопок навигации
+@media (max-width: 768px) {
+	.swiper-button-next,
+	.swiper-button-prev {
+		width: 36px;
+		height: 36px;
+		background: rgba(255, 255, 255, 0.95);
+		box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+
+		svg {
+			width: 18px;
+			height: 18px;
+		}
+	}
+
+	.swiper-button-prev {
+		left: 5px;
+	}
+
+	.swiper-button-next {
+		right: 5px;
+	}
+
+	.swiper-pagination {
+		margin-top: 16px;
+
+		.swiper-pagination-bullet {
+			width: 6px;
+			height: 6px;
+		}
+	}
 }

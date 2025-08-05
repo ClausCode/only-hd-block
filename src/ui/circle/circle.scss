@@ -1,6 +1,9 @@
 .circle {
-	stroke: #42567a;
-	opacity: 0.2;
+	stroke: #d0d5e0;
+}
+
+svg.circle {
+	stroke: none;
 }
 
 .point {
@@ -15,4 +18,11 @@
 	fill: #fff;
 	stroke: #42567a;
 	stroke-width: 1;
+}
+
+// Мобильная версия
+@media (max-width: 768px) {
+	svg.circle {
+		display: none;
+	}
 }

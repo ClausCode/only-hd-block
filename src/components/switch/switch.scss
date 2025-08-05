@@ -44,4 +44,35 @@
 			cursor: not-allowed;
 		}
 	}
+
+	// Мобильная версия
+	@media (max-width: 768px) {
+		position: static;
+		order: 4;
+		margin-top: 20px;
+		align-items: center;
+		gap: 16px;
+
+		&__counter {
+			font-size: 16px;
+			font-weight: 600;
+		}
+
+		&__controls {
+			gap: 16px;
+		}
+
+		&__button {
+			width: 44px;
+			height: 44px;
+			background-color: white;
+			box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+			&--active {
+				&:hover {
+					background-color: #f8f9fa;
+				}
+			}
+		}
+	}
 }
