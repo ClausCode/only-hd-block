@@ -1,11 +1,12 @@
 import { StrictMode } from "react"
 import { createRoot } from "react-dom/client"
 
-import { App } from "./app.tsx"
 import "./index.scss"
+import { periods } from "./libs/periods-data"
+import { HistoryDateBlock } from "./widgets"
 
 createRoot(document.getElementById("root")!).render(
 	<StrictMode>
-		<App />
+		<HistoryDateBlock periods={periods} />
 	</StrictMode>
 )
