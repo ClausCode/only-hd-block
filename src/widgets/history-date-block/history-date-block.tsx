@@ -40,11 +40,10 @@ export function HistoryDateBlock({ periods }: HistoryDateBlockProps) {
 				/>
 				<YearsDisplay activePeriod={activePeriod} />
 
-				<div className="history-date-block__cross">
-					<div className="history-date-block__cross-line history-date-block__cross-line--horizontal"></div>
-					<div className="history-date-block__cross-line history-date-block__cross-line--vertical"></div>
-				</div>
+				<div className="history-date-block__cross-line history-date-block__cross-line--horizontal"></div>
 			</div>
+
+			<div className="history-date-block__cross-line history-date-block__cross-line--vertical"></div>
 
 			<Switch
 				totalSegments={periods.length}

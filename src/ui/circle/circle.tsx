@@ -5,7 +5,7 @@ import "./circle.scss"
 import type { TimePeriod } from "@/types/time-period.type"
 
 const CENTER_X = 384
-const CENTER_Y = 384
+const CENTER_Y = 288
 const RADIUS = 256
 const STROKE_WIDTH = 1
 
@@ -47,7 +47,7 @@ export function Circle({
 			: internalActiveIndex
 
 	// ACTIVE_ANGLE зависит от количества отрезков
-	const ACTIVE_ANGLE = -Math.PI / periods.length - 0.5
+	const ACTIVE_ANGLE = -Math.PI / periods.length - Math.PI / periods.length / 1
 
 	useEffect(() => {
 		if (periods.length === 0) return
@@ -117,7 +117,7 @@ export function Circle({
 	}
 
 	return (
-		<svg ref={circleRef} width="768" height="768" viewBox="0 0 768 768">
+		<svg ref={circleRef} width="784" height="576" viewBox="0 0 784 576">
 			<g
 				transform={`rotate(${(rotation * 180) / Math.PI} ${CENTER_X} ${CENTER_Y})`}
 			>

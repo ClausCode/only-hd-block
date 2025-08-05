@@ -1,6 +1,5 @@
 .events-slider {
-	width: 100%;
-	max-width: 600px;
+	position: relative;
 
 	&__period-info {
 		text-align: center;
@@ -22,37 +21,26 @@
 	}
 
 	&__swiper {
-		width: 100%;
 		height: 200px;
+		padding: 0 60px;
 	}
 
 	&__event {
-		padding: 20px;
-		background: #f8f9fa;
-		border-radius: 8px;
 		height: 100%;
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
 	}
 
-	&__event-title {
-		font-size: 24px;
-		font-weight: bold;
-		margin: 0 0 10px 0;
-		color: #42567a;
-	}
-
 	&__event-year {
-		font-size: 16px;
-		font-weight: bold;
-		color: #5b9bd5;
-		margin: 0 0 15px 0;
+		font-family: "Bebas Neue";
+		font-size: 25px;
+		color: #3877ee;
 	}
 
 	&__event-description {
-		font-size: 16px;
-		line-height: 1.5;
+		font-size: 20px;
+		line-height: 30px;
 		margin: 0;
 		opacity: 0.8;
 		color: #42567a;
@@ -62,17 +50,41 @@
 // Swiper кастомизация
 .swiper-button-next,
 .swiper-button-prev {
-	color: #42567a;
+	width: 40px;
+	height: 40px;
+	background: rgba(255, 255, 255, 0.9);
+	border-radius: 50%;
+	box-shadow: 0 2px 8px rgba(56, 119, 238, 0.1);
+	transition: all 0.3s ease;
+	color: #3877ee;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	svg {
+		width: 20px;
+		height: 20px;
+	}
+
+	&:hover {
+		background: rgba(255, 255, 255, 1);
+		box-shadow: 0 2px 16px rgba(56, 119, 238, 0.15);
+	}
 
 	&:after {
-		font-size: 20px;
+		display: none;
+	}
+
+	&.swiper-button-disabled {
+		display: none;
+		pointer-events: none;
 	}
 }
 
-.swiper-pagination-bullet {
-	background: #42567a;
+.swiper-button-prev {
+	left: 10px;
+}
 
-	&-active {
-		background: #5b9bd5;
-	}
+.swiper-button-next {
+	right: 10px;
 }
