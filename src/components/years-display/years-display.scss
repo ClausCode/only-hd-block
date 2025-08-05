@@ -1,0 +1,30 @@
+.years-display {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	z-index: -1;
+	pointer-events: none;
+	display: flex;
+	align-items: center;
+	font-family: "PT Sans", Arial, sans-serif;
+	color: #42567a;
+
+	&__from,
+	&__to {
+		width: 512px;
+		font-size: 200px;
+		font-weight: bold;
+		line-height: 1;
+		user-select: none;
+		text-align: center;
+	}
+
+	&__from {
+		color: #5d5fef;
+	}
+
+	&__to {
+		color: #ef5da8;
+	}
+}
