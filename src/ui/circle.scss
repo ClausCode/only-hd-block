@@ -1,0 +1,18 @@
+.circle {
+	stroke: #42567a;
+	opacity: 0.2;
+}
+
+.point {
+	transition: all 0.3s ease;
+
+	&:hover {
+		cursor: pointer;
+	}
+}
+
+.point.active {
+	fill: #fff;
+	stroke: #42567a;
+	stroke-width: 1;
+}
